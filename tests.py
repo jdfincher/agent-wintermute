@@ -35,7 +35,7 @@ def test_run_py():
 def main():
     #test_file_info()
     #test_file_contents()
-    test_write_file()
+    #test_write_file()
     #test_run_py()
 
 if __name__ == "__main__":

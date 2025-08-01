@@ -24,12 +24,13 @@ schema_write_file = types.FunctionDeclaration(
     description="Writes contents to a file, constrained to the working directory. Will overwrite file_path if file_path exists already and create the file and all needed sub directories if it doesn't.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
+        required=["file_path", "content"],
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The file to write contents to, relative to the working directory.",
             ),
-            "contents" : types.Schema(
+            "content" : types.Schema(
                 type=types.Type.STRING,
                 description="The contents to write to the file"
             )

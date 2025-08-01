@@ -1,7 +1,8 @@
 import os
 import subprocess
+from google.genai import types
 
-def run_python(working_directory, file_path, args=[]):
+def run_python_file(working_directory, file_path, args=[]):
     path = os.path.join(working_directory, file_path)
     working_abs = os.path.abspath(working_directory)
     full_abs_path = os.path.abspath(path)
@@ -28,4 +29,22 @@ def run_python(working_directory, file_path, args=[]):
     except Exception as e:
         return f'Error: excuting Python file: {e}'
 
-
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Executes a python file with the python3 interpreter in the specified directory, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "args": types.Schema(
+                type=types.Type.STRING,
+                description="A list of arguments to invoke when running the python3 interpreter or defined in the python file must be formatted as python list with enclosing []."
+            ),    
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path to the python file, relative to the working directory.",
+            ),
+            
+        },
+    ),
+)
